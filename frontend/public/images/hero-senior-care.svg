@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Senior couple walking with a care companion">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#173F74"/>
+      <stop offset="0.55" stop-color="#173F74"/>
+      <stop offset="1" stop-color="#0F2C52"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F2C52"/>
+      <stop offset="1" stop-color="#0F2C52"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="960" cy="170" r="90" fill="#F7C5C5" opacity="0.18"/>
+  <rect y="590" width="1200" height="210" fill="url(#ground)"/>
+  <g stroke="#F7C5C5" stroke-width="3" opacity="0.35" fill="none">
+    <path d="M0 590 Q 300 540 600 590 T 1200 590"/>
+    <path d="M0 650 Q 300 610 600 650 T 1200 650"/>
+  </g>
+  <g fill="#FDF0EF" opacity="0.92">
+    <circle cx="420" cy="330" r="42"/>
+    <rect x="390" y="372" width="60" height="150" rx="26"/>
+    <circle cx="540" cy="340" r="40"/>
+    <rect x="512" y="380" width="56" height="145" rx="25"/>
+    <circle cx="660" cy="300" r="38"/>
+    <rect x="634" y="338" width="52" height="170" rx="24"/>
+  </g>
+  <g fill="#DF5050">
+    <path d="M420 522 l-16 92 h30 l14 -70 l14 70 h30 l-16 -92 z"/>
+    <path d="M540 525 l-16 90 h30 l14 -68 l14 68 h30 l-16 -90 z"/>
+  </g>
+  <g fill="#F7C5C5">
+    <path d="M660 508 l-16 108 h30 l14 -82 l14 82 h30 l-16 -108 z"/>
+  </g>
+  <path d="M680 300 l0 30 M660 315 l40 0" stroke="#F7C5C5" stroke-width="6" stroke-linecap="round"/>
+  <text x="600" y="740" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" fill="#E3E9F2" opacity="0.75">Private senior care, delivered with dignity</text>
+</svg>

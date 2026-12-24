@@ -1,0 +1,108 @@
+name: Shared CI
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: Target environment name (staging or production)
+        required: true
+        type: string
+      artifact-name:
+        description: Name for the uploaded frontend build artifact
+        required: true
+        type: string
+      artifact-retention-days:
+        description: Retention period for the uploaded build artifact
+        required: false
+        type: number
+        default: 7
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Install, lint, test, build & validate
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      JWT_SECRET: ci-only-test-secret
+      DB_PATH: backend/database/ci.db
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend and backend dependencies
+        id: install
+        run: npm ci
+
+      - name: Run lint checks
+        id: lint
+        run: npm run lint
+
+      - name: Run unit tests
+        id: test
+        run: npm test
+
+      - name: Build frontend
+        id: build
+        run: npm run build
+
+      - name: Validate Express backend
+        id: backend
+        run: |
+          echo "Checking backend syntax..."
+          find backend -name '*.cjs' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 node --check
+
+          echo "Validating SQLite migrations..."
+          node -e "require('./backend/config/database.cjs').runMigrations(); console.log('SQLite migrations OK');"
+
+          echo "Smoke-testing Express health endpoint..."
+          cd backend && node -e "
+            const request = require('supertest');
+            const app = require('./app.cjs');
+            request(app)
+              .get('/api/v1/health')
+              .expect(200)
+              .then((res) => {
+                if (res.body?.data?.status !== 'ok') throw new Error('Unexpected health payload');
+                console.log('Express health check OK');
+              })
+              .catch((err) => {
+                console.error(err);
+                process.exit(1);
+              });
+          "
+
+      - name: Upload frontend build artifact
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact-name }}
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: ${{ inputs.artifact-retention-days }}
+
+      - name: Report CI status
+        if: always()
+        run: |
+          {
+            echo "## CI Report — ${{ inputs.environment }}"
+            echo ""
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            echo "| Install dependencies | ${{ steps.install.outcome }} |"
+            echo "| Lint checks | ${{ steps.lint.outcome }} |"
+            echo "| Unit tests | ${{ steps.test.outcome }} |"
+            echo "| Frontend build | ${{ steps.build.outcome }} |"
+            echo "| Express backend validation | ${{ steps.backend.outcome }} |"
+            echo "| Build artifact upload | ${{ steps.artifact.outcome }} |"
+            echo ""
+            echo "**Overall: ${{ job.status }}**"
+          } >> "$GITHUB_STEP_SUMMARY"

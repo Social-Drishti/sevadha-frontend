@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Home physiotherapy care">
+  <rect width="800" height="600" fill="#173F74"/>
+  <circle cx="400" cy="280" r="150" fill="#0F2C52"/>
+  <g fill="none" stroke="#F7C5C5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M340 340 L370 220 L420 250 L470 190"/>
+    <path d="M440 330 L480 280"/>
+  </g>
+  <circle cx="300" cy="180" r="24" fill="#DF5050"/>
+  <circle cx="500" cy="160" r="24" fill="#DF5050"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Home Physiotherapy</text>
+  <text x="400" y="552" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" fill="#E3E9F2">Mobility, balance and pain relief</text>
+</svg>

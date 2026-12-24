@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Daily companionship care">
+  <rect width="800" height="600" fill="#173F74"/>
+  <circle cx="330" cy="280" r="120" fill="#0F2C52"/>
+  <circle cx="480" cy="280" r="120" fill="#0F2C52"/>
+  <path d="M360 340 C360 340 300 300 300 255 C300 230 320 212 343 212 C355 212 366 218 370 228 C374 218 385 212 397 212 C420 212 440 230 440 255 C440 300 380 340 380 340 Z" fill="#DF5050" transform="translate(30 -20)"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Daily Companionship</text>
+  <text x="400" y="552" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" fill="#E3E9F2">Meals, mobility and everyday company</text>
+</svg>

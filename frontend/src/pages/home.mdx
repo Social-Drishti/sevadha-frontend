@@ -1,0 +1,55 @@
+---
+title: "Sevadha | Private Senior Home Care"
+description: "Compassionate 24/7 home nursing, daily companionship, physiotherapy, and direct phone support for elderly parents and seniors."
+---
+
+import { HeroSection } from '../components/Sections/HeroSection';
+import { AboutSection } from '../components/Sections/AboutSection';
+import { ServicesSection } from '../components/Sections/ServicesSection';
+import { CtaSection } from '../components/Sections/CtaSection';
+
+<HeroSection
+  data={{
+    heading: "Compassionate care, delivered at home",
+    description: "24/7 nursing, physiotherapy & daily companionship",
+    primaryCta: { label: "Request care", href: "/booking" },
+    secondaryCta: { label: "Book a visit" }
+  }}
+/>
+
+<AboutSection
+  data={{
+    heading: "Who we are",
+    paragraphs: [
+      "Sevadha was founded by a team of experienced nurses and caregivers who understand the challenges families face when caring for elderly parents.",
+      "Our mission is to deliver high-quality, person-centred home care that respects each senior's independence and dignity."
+    ]
+  }}
+/>
+
+<ServicesSection
+  data={{
+    heading: "Our services",
+    programs: [
+      { id: "nursing", title: "24/7 Nursing", tagline: "Round-the-clock medical care from certified nurses." },
+      { id: "physio", title: "Physiotherapy", tagline: "Customised mobility and strength programs." },
+      { id: "companionship", title: "Daily Companionship", tagline: "Friendly visitors who provide social interaction and emotional support." },
+      { id: "medical-visits", title: "Medical Visit Support", tagline: "Help with doctor visits and follow-up appointments." }
+    ]
+  }}
+/>
+
+<CtaSection
+  data={{
+    heading: "Ready to start?",
+    description: "Get in touch with our care advisors today.",
+    primaryCta: {
+      label: "Schedule a call",
+      href: "/contact"
+    },
+    secondaryCta: {
+      label: "Book a visit",
+      href: "/booking"
+    }
+  }}
+/>

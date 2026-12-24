@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+cms/.env
+frontend/.env
+backend/.env
+
+# SQLite runtime data
+*.db
+*.db-shm
+*.db-wal
+backend/database/*.db
+backend/database/*.db-shm
+backend/database/*.db-wal
+
+# Uploads and runtime storage
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+
+# Build output
+dist/
+frontend/dist/
+
+# Tooling
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local security reports
+security-report/

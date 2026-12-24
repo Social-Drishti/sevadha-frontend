@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Home nursing care">
+  <rect width="800" height="600" fill="#173F74"/>
+  <circle cx="400" cy="280" r="150" fill="#0F2C52"/>
+  <g fill="none" stroke="#F7C5C5" stroke-width="10" stroke-linecap="round">
+    <path d="M400 200 v160"/>
+    <path d="M320 280 h160"/>
+  </g>
+  <circle cx="400" cy="280" r="190" fill="none" stroke="#F7C5C5" stroke-width="2" opacity="0.35"/>
+  <text x="400" y="520" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Private Home Nursing</text>
+  <text x="400" y="552" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" fill="#E3E9F2">Vitals, medication and recovery support</text>
+</svg>

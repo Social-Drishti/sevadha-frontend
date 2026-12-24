@@ -1,0 +1,42 @@
+name: Production CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  production-ci:
+    name: Production checks
+    uses: ./.github/workflows/ci.yml
+    with:
+      environment: production
+      artifact-name: frontend-dist-production
+
+  # Reserved for future production deployment. Kept disabled so CI/CD
+  # requires no VPS, SSH, domain, public IP, or hosting service.
+  # Add a separate deployment workflow or action here when a target is chosen.
+  deploy:
+    name: Production deployment (disabled)
+    needs: production-ci
+    if: false
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Download production build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist-production
+          path: frontend/dist
+      # - name: Deploy frontend
+      #   run: ...
+      # - name: Deploy backend
+      #   run: ...
